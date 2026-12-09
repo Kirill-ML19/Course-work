@@ -1,0 +1,22 @@
+[project]
+name = "course-work"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel==7.2.0",
+    "jupyter==1.1.1",
+    "jupyterlab==4.5.5",
+    "networkx==3.6.1",
+    "numpy==2.4.1",
+    "pandas==3.0.0",
+    "plotly==6.6.0",
+    "python-dotenv==1.2.1",
+    "scikit-learn==1.8.0",
+    "seaborn==0.13.2",
+    "sqlalchemy==2.0.46",
+    "tenacity==9.1.4",
+    "torch==2.10.0",
+    "torch-geometric==2.7.0",
+    "umap-learn==0.5.11",
+    "vk-api==11.10.0",
+]
