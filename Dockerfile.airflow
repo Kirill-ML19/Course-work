@@ -1,0 +1,9 @@
+FROM apache/airflow:3.4.0
+
+USER airflow
+
+RUN pip install --no-cache-dir \ 
+    neo4j \ 
+    boto3 \ 
+    psycopg2-binary \
+    apache-airflow-providers-fab
