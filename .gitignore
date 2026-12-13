@@ -3,3 +3,5 @@
 .vscode/
 **/__pycache__/
 .ipynb_checkpoints
+targets.json
+airflow/logs/*

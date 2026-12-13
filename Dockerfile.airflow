@@ -2,8 +2,21 @@ FROM apache/airflow:3.4.0
 
 USER airflow
 
-RUN pip install --no-cache-dir \ 
-    neo4j \ 
-    boto3 \ 
-    psycopg2-binary \
-    apache-airflow-providers-fab
+COPY --chown=airflow:root pyproject.toml uv.lock ./
+
+USER root
+
+RUN uv export \
+    --frozen \
+    --no-default-groups \
+    --only-group etl \
+    --only-group airflow \
+    --no-emit-project \
+    --format requirements-txt \
+    -o /tmp/requirements.txt \
+    && uv pip install \
+        --python /home/airflow/.local/bin/python \
+        -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
+
+USER airflow
